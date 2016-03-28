@@ -1,4 +1,4 @@
-# The Minesweeper game
+# <center>The Minesweeper game</center>
 
 > Estimated time to be completed: x hours
 
@@ -8,7 +8,7 @@ In this project we will learn about recursion while developing a minesweeper gam
 
 Also, this project assumes you know the basics around the Greenfoot software. If you don't, please check the previous lessons [here](https://github.com/iptp/greenfoot).
 
-### Part 1 - Exploring the world
+### <center>Part 1 - Exploring the world</center>
 
 To start, download the part 1 of the project from [here](https://github.com/iptp/minesweeper/tree/Part1). This is the basic project to start our minesweeper game. Inside it you will find two classes. Let's break them down.
 
@@ -127,7 +127,7 @@ Since the world is already made for us, it's time to start thinking about the ne
     * If not a bomb, turn the block to display the number.
     * Check if the user has won the game.
 
-As you can see above, one of the rules in the minesweeper game is that the user can never click on a bomb in the first play. Because of that, the bombs and the numbers in each cell can only be sorted and updated after the user has done the first play. This part will stay for Part 2 of our project.
+As you can see above, one of the rules in the minesweeper game is that the user can never click on a bomb in the first play. Therefore, the bombs and the numbers in each cell can only be sorted and updated after the user has done the first play. This part will stay for Part 2 of our project.
 
 Let's know focus on preparing the loop and checking if the user is clicking in any of the blocks.
 
@@ -136,7 +136,8 @@ Try to add code in the `act` method in the Block class that checks for the user'
 
 [Click to see a possible solution](https://gist.github.com/tibuurcio/03f94e600969546ff770#Exercise-1)
 
-### Part 2 - Sorting the bombs
+
+### <center>Part 2 - Sorting the bombs</center>
 
 The [Part 2](https://github.com/iptp/minesweeper/tree/Part2) code has an implementation from the exercise above.
 
