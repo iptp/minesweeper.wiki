@@ -101,7 +101,9 @@ public class Block extends Actor
 }
 ```
 
-The is the class that represents each Block in our field of 10x10.
+The is the class that represents each Block in our field of 10x10. Each Block has a `number` associated with itself to represent the number of `bombs` around it, a position `i,j` in the field and `GreenfootImage` variables to hold the images for the block and the bomb.
+
+Each Block also has a `game` variable that holds an instance to the Minesweeper class as soon as the Block is added to the world. This will be needed later.
 
 
 <!-- Question example
