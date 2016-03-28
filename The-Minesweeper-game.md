@@ -137,6 +137,7 @@ Try to add code in the `act` method from the Block class that checks for the use
 <details>
     <summary>Click to see a possible implementation</summary>
 
+    act method in Block class:
     ```java
     public void act() {
        if(Greenfoot.mouseClicked(this)) {
@@ -151,7 +152,7 @@ Try to add code in the `act` method from the Block class that checks for the use
            }
        }
    }
-    ```
+   ```
 
 </details>
 
