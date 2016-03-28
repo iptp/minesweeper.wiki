@@ -134,7 +134,7 @@ Let's know focus on preparing the loop and checking if the user is clicking in a
 ##### Exercise 1
 Try to add code in the `act` method from the Block class that checks for the user's mouse click. After that, use the `game` variable to display the i and j of the Block that has been clicked by using the `drawText` method.
 
-(Click to see a possible solution)[https://github.com/iptp/minesweeper/wiki/_Sidebar-Exercise-Answers#Exercise-1]
+[Click to see a possible solution](https://github.com/iptp/minesweeper/wiki/_Sidebar-Exercise-Answers#Exercise-1)
 
 <!--
 Question example
