@@ -20,6 +20,4 @@ Also, this project assumes you know the basics around the Greenfoot software. If
 To start, download the part 1 of the project from [here](https://github.com/iptp/minesweeper/tree/Part1). This is the basic project to start our minesweeper game. Inside it you will find two classes. Let's break them down.
 
 <input class="spoilerbutton" type="button" value="Show" onclick="this.value=this.value=='Show'?'Hide':'Show';">
-<div class="spoiler"><div>
-Teste
-</div></div>
+<div class="spoiler"><div>Teste</div></div>
