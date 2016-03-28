@@ -10,4 +10,7 @@ Also, this project assumes you know the basics around the Greenfoot software. If
 
 To start, download the part 1 of the project from [here](https://github.com/iptp/minesweeper/tree/Part1). This is the basic project to start our minesweeper game. Inside it you will find two classes. Let's break them down.
 
- >!Teste
+<details> 
+  <summary>Q1: What is the best Language in the World? </summary>
+   A1: JavaScript 
+</details>
