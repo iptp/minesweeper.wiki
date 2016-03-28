@@ -1,4 +1,4 @@
-# <center>The Minesweeper game</center>
+<h1 align="center">The Minesweeper game</h1>
 
 > Estimated time to be completed: x hours
 
@@ -8,7 +8,8 @@ In this project we will learn about recursion while developing a minesweeper gam
 
 Also, this project assumes you know the basics around the Greenfoot software. If you don't, please check the previous lessons [here](https://github.com/iptp/greenfoot).
 
-### <center>Part 1 - Exploring the world</center>
+
+<h2 align="center">Part 1 - Exploring the world</h2>
 
 To start, download the part 1 of the project from [here](https://github.com/iptp/minesweeper/tree/Part1). This is the basic project to start our minesweeper game. Inside it you will find two classes. Let's break them down.
 
@@ -137,7 +138,7 @@ Try to add code in the `act` method in the Block class that checks for the user'
 [Click to see a possible solution](https://gist.github.com/tibuurcio/03f94e600969546ff770#Exercise-1)
 
 
-### <center>Part 2 - Sorting the bombs</center>
+<h2 align="center">Part 2 - Sorting the bombs</h2>
 
 The [Part 2](https://github.com/iptp/minesweeper/tree/Part2) code has an implementation from the exercise above.
 
@@ -187,28 +188,28 @@ Notice how the `sortBombs` method has 2 int parameters, i and j. This is needed 
 
 For sorting the bombs, at first we have 2 vectors with integers:
 
-v1|
+v1|-|-|-|-|-|-|-|-|-|
 ---|---|---|---|---|---|---|---|---|---
 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 
-v2|
+v2|-|-|-|-|-|-|-|-|-|
 ---|---|---|---|---|---|---|---|---|---
 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 
 Then we will scramble them by looping through each one and randomly changing their positions, ending up with the following e.g.:
 
-v1|
+v1|-|-|-|-|-|-|-|-|-|
 ---|---|---|---|---|---|---|---|---|---
 3 | 8 | 5 | 1 | 9 | 0 | 4 | 7 | 6 | 2
 
-v2|
+v2|-|-|-|-|-|-|-|-|-|
 ---|---|---|---|---|---|---|---|---|---
 8 | 1 | 9 | 0 | 6 | 3 | 5 | 2 | 7 | 4
 
-After that we use each position from v1 as rows and v2 as columns for positions of bombs in the field.
+After that we use each position of v1 as rows and each position of v2 as columns for positioning the bombs in the field.
 
  - | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
----|---|---|---|---|---|---|---|---|---|---|
+---|---|---|---|---|---|---|---|---|---|---
  0 | - | - | - | X | - | - | - | - | - | -  
  1 | X | - | - | - | - | - | - | - | - | -  
  2 | - | - | - | - | X | - | - | - | - | -  
@@ -270,4 +271,4 @@ Implement the `checkAndRemoveBomb` method in the `Minesweeper` class to check we
 
 At that point we can't see any change when we click on a block inside the game, but we can use the `printField` method that's in the `Minesweeper` class to print our field into the console and test wether the bombs are being sorted correctly.
 
-![Minesweeper Part 3 Image 1]()
+![Minesweeper Part 3 Image 1](https://github.com/iptp/minesweeper/blob/Part3/images/minesweeper-part3-image1.jpg)
