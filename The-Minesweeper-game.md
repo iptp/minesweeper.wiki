@@ -21,3 +21,4 @@ To start, download the part 1 of the project from [here](https://github.com/iptp
 
 <input class="spoilerbutton" type="button" value="Show" onclick="this.value=this.value=='Show'?'Hide':'Show';">
 <div class="spoiler"><div>Teste</div></div>
+<input type="button" value="Show">
