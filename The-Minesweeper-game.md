@@ -131,30 +131,10 @@ As you can see above, one of the rules in the minesweeper game is that the user 
 
 Let's know focus on preparing the loop and checking if the user is clicking in any of the blocks.
 
-##### Exercise
+##### Exercise 1
 Try to add code in the `act` method from the Block class that checks for the user's mouse click. After that, use the `game` variable to display the i and j of the Block that has been clicked by using the `drawText` method.
 
-<details>
-    <summary>Click to see a possible implementation</summary>
-
-    act method in Block class:
-    ```java
-    public void act() {
-       if(Greenfoot.mouseClicked(this)) {
-           int mouse = Greenfoot.getMouseInfo().getButton();
-           // 1 is left button
-           if(mouse == 1) {
-               // convert i and j to strings
-               String ipos = String.valueOf(this.i);
-               String jpos = String.valueOf(this.j);
-               // draw text in the middle of the screen
-               game.drawText(ipos + "," + jpos, game.getWidth()/2, game.getHeight()/2);
-           }
-       }
-   }
-   ```
-
-</details>
+(Click to see a possible solution)[https://github.com/iptp/minesweeper/wiki/_Sidebar-Exercise-Answers#Exercise-1]
 
 <!--
 Question example
