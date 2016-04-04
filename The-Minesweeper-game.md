@@ -518,3 +518,49 @@ One single click can open a whole bunch of blocks now:
 <h2 align="center">Part 5 - Checking the victory</h2>
 
 The [Part 5](https://github.com/iptp/minesweeper/tree/Part5) code has an implementation from the code until now.
+
+For the last part of our game we need to check wether the user has won the game after each click. To do so, let's create the `checkWin` method to be called from the `act` method of each `Block` element.
+
+```java
+public void act() {
+    if(Greenfoot.mouseClicked(this)) {
+        int mouse = Greenfoot.getMouseInfo().getButton();
+        // 1 is left button
+        if(mouse == 1) {
+            if(game.isFirstPlay()) {
+                game.sortBombs(i, j);
+                game.updateNumbers();
+                game.endFirstPlay();
+            }
+            turn();
+        }
+
+        game.checkWin();
+    }
+}
+```
+
+We have a few ways of checking if the user has won the game. We can, for example, count the number of blocks that hasn't been turned yet, so that if at any time that number matches the number of bombs, we know the player has won.
+
+In the `Minesweeper` class, let's implement the `checkWin` method.
+
+```java
+public void checkWin() {
+    int unturned = countUnturned();
+    if(unturned == bombs) {
+        showText("You won!", WIDTH/2, 2);
+        Greenfoot.stop();
+    }
+}
+```
+
+##### Exercise 5
+Implement the `countUnturned` method to count the number of blocks in the field that hasn't been turned yet. You can use the `isTurned` method that we implemented in the last step. The `countUnturned` method should return a value of type `int`.
+
+[Click to see a possible solution](https://gist.github.com/tibuurcio/03f94e600969546ff770#Exercise-5)
+
+In the [master](https://github.com/iptp/minesweeper/tree/Part5) branch you can find the final implementation of the game with everything commented.
+
+<h2 align="center">Epilogue</h2>
+
+By know you should have a glimpse on how recursion works. To see a more robust version of the game make sure to check the extra branch. The code there gives the user the option to click with the right button of the mouse and put a question marker `?` in the field in order to state that there might be a bomb in the block, as well as some other small additions.
