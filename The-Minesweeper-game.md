@@ -443,4 +443,4 @@ public void turn() {
 
 Our code is now entering an infinite loop. To get a sense of what happens when we execute this code, see the following gif:
 
-<center><img src="https://github.com/iptp/minesweeper/blob/Part3/images/minesweeper-part3-image1.jpg" alt="Minesweeper Loop Gif"></center>
+<center><img src="https://github.com/iptp/minesweeper/blob/Part4/images/loop.gif" alt="Minesweeper Loop Gif"></center>
