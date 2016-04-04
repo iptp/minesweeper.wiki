@@ -460,7 +460,7 @@ In order to fix our code we need some way to check wether the block that is bein
 
 See the [Introduction to recursion page](https://github.com/iptp/minesweeper/wiki/Introduction-to-recursion) for details about recursion.
 
-To achieve such result as above we will use a `boolean` variable that will say if the block has already been turned or not. Let's initialize it with false in the constructor and make a get method to get the current state of the variable.
+To achieve such result as stated above we will use a `boolean` variable that will say if the block has already been turned or not. Let's initialize it with false in the constructor and make a get method to get the current state of the variable.
 
 ```java
 public class Block extends Actor {
@@ -513,7 +513,7 @@ public void turn() {
 
 One single click can open a whole bunch of blocks now:
 
-![Minesweeper Part4 Image1](https://github.com/iptp/minesweeper/blob/Part4/images/minesweeper-part4-img1.png)
+![Minesweeper Part4 Image1](https://github.com/iptp/minesweeper/blob/Part4/images/minesweeper-part4-image1.png)
 
 <h2 align="center">Part 5 - Checking the victory</h2>
 
