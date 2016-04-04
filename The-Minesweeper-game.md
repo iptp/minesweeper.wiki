@@ -273,13 +273,11 @@ At that point we can't see any change when we click on a block inside the game, 
 
 ![Minesweeper Part 3 Image 1](https://github.com/iptp/minesweeper/blob/Part3/images/minesweeper-part3-image1.jpg)
 
-<h2 align="center">Part 3 - Updating numbers and turning the blocks</h2>
+<h2 align="center">Part 3 - Updating the block's numbers</h2>
 
 The [Part 3](https://github.com/iptp/minesweeper/tree/Part3) code has an implementation from the exercise above.
 
-In this part we are going to update the numbers in each block of the field to display the number of bombs around it when clicked. This is the part where the recursion enters in our game since whenever we click in a block that has no bombs around it (number 0), we need to keep opening the adjacent blocks until we find a block that has bombs around it (number different than 0). At first, let's update the numbers.
-
-##### Updating each block number
+In this part we are going to update the numbers in each block of the field to display the number of bombs around it when clicked.
 
 As with sorting the bombs, we can use the world class to update the numbers since it's piece of code that's only going to be executed one time. Inside the `act` method from the Block class, we can add the `game.updateNumbers` method:
 
@@ -339,9 +337,13 @@ public void updateNumbers() {
 }
 ```
 
-##### Turning the block
+<h2 align="center">Part 4 - Turning the blocks</h2>
 
-In this part we will need to turn the block after the user has clicked on it and reacting accordingly. To start, we need to turn the block wether it's the first play or not, therefore, let's create the `turn` method in the `act` of the `Block` class.
+The [Part 4](https://github.com/iptp/minesweeper/tree/Part4) code has an implementation from the exercise above.
+
+In this part we will turn the block after the user has clicked on it and react accordingly. This is the part where the recursion enters in our game since whenever we click in a block that has no bombs around (number 0), we need to keep opening the adjacent blocks until we find a block that has bombs around (number different than 0).
+
+At first, let's update the numbers. To start, we need to turn the block wether it's the first play or not, therefore, let's create the `turn` method in the `act` of the `Block` class.
 
 ```java
 public void act() {
@@ -366,7 +368,7 @@ In the `turn` method, the first thing we need to verify is if the block is a bom
 public void turn() {
     if(this.bomb) {
         setImage(bombImage);
-        game.showText("Perdeu", Minesweeper.WIDTH/2, 2);
+        game.showText("Game over!", Minesweeper.WIDTH/2, 2);
         Greenfoot.stop();
     }
     else {
@@ -375,20 +377,21 @@ public void turn() {
 }
 ```
 
-If the block is not a bomb we need to display the number of bombs around it (using the `number variable`). However, if the number is 0, we need to keep turning the surrounding blocks until we find numbers different from 0. To start, let's structure things as following:
+If the block is not a bomb we need to display the number of bombs around it (using the `number variable`). However, if the number is 0, we need to keep turning the surrounding blocks until we find numbers different from 0. Since we can have two different scenarios let's structure things as following:
 
 ```java
 public void turn() {
     if(this.bomb) {
         setImage(bombImage);
-        game.showText("Perdeu", Minesweeper.WIDTH/2, 2);
+        game.showText("Game over!", Minesweeper.WIDTH/2, 2);
         Greenfoot.stop();
     }
-    else if(this.number == 0){
-        //Open adjacent blocks
-    }
     else {
-        //Change image to match the number variable
+        //Display number
+
+        if(this.number == 0){
+            //turn adjacent blocks
+        }
     }
 }
 ```
@@ -405,42 +408,113 @@ We will then use the `number` as the string, the `CELLSIZE` as the size, black c
 public void turn() {
     if(this.bomb) {
         setImage(bombImage);
-        game.showText("Perdeu", Minesweeper.WIDTH/2, 2);
+        game.showText("Game over!", Minesweeper.WIDTH/2, 2);
         Greenfoot.stop();
     }
-    else if(this.number == 0){
-        //Open adjacent blocks
-    }
     else {
+        //Display number
         String n = String.valueOf(this.number);
         Color bg = new Color(0, 0, 0, 0); //transparent
         GreenfootImage numberImg = new GreenfootImage(n, game.CELLSIZE, Color.BLACK, bg);
         setImage(numberImg);
+
+        if(this.number == 0){
+            //turn adjacent blocks
+        }
     }
 }
 ```
 
-Testing our game we can finally see some change in the field. However, whenever we click in a 0 nothing will happen. Let's change that.
+Testing our game we can finally see some change in the field. However, the blocks that have a 0 should not only turn themselves but also the ones adjacent to them.
 
-Every time we click in a block that has the `number` 0 in it, we need to keep opening it's adjacent blocks. We already know how to get a `List` of adjacent blocks. Now, for each adjacent block we get from the one the user has clicked we need to call the `turn` method again. The turn method can be called a **recursive method** as it calls the same method from inside itself. The following code is meant to show the desired idea, but we will get an error if we try to test it.
+We already know how to get a `List` of adjacent blocks. Now we need to call the turn method again for each adjacent block we get from the one the user has clicked. The turn method can be called a **recursive method** as it calls the same method from inside itself. The following code is meant to show the desired idea, but we will get an error if we try to test it.
 
 ```java
 public void turn() {
     if(this.bomb) {
         /* code */
     }
-    else if(this.number == 0){
-        List<Block> neighbours = getNeighbours(1, true, Block.class);
-        for(Block b : neighbours) {
-            b.turn();
-        }
-    }
     else {
-        /* code */
+        //Display number
+        String n = String.valueOf(this.number);
+        Color bg = new Color(0, 0, 0, 0); //transparent
+        GreenfootImage numberImg = new GreenfootImage(n, game.CELLSIZE, Color.BLACK, bg);
+        setImage(numberImg);
+
+        if(this.number == 0){
+            //turn adjacent blocks
+            List<Block> neighbours = getNeighbours(1, true, Block.class);
+            for(Block b : neighbours) {
+                b.turn();
+            }
+        }
     }
 }
 ```
 
 Our code is now entering an infinite loop. To get a sense of what happens when we execute this code, see the following gif:
 
-<center><img src="https://github.com/iptp/minesweeper/blob/Part4/images/loop.gif" alt="Minesweeper Loop Gif"></center>
+![Minesweeper Loop Gif](https://github.com/iptp/minesweeper/blob/Part4/images/loop.gif)
+
+In order to fix our code we need some way to check wether the block that is being analyzed now has already been turned, then we don't need to call the `turn` method again for it. This is called the **base case** and whenever we need recursion we need a base case in order for it to stop, otherwise we will stay in an infinite loop.
+
+See the [Introduction to recursion page](https://github.com/iptp/minesweeper/wiki/Introduction-to-recursion) for details about recursion.
+
+To achieve such result as above we will use a `boolean` variable that will say if the block has already been turned or not. Let's initialize it with false in the constructor and make a get method to get the current state of the variable.
+
+```java
+public class Block extends Actor {
+
+    /* previous variable declarations */
+    private boolean turned;
+
+    public Block() {
+        /* previous variable initializations */
+        turned = false;
+    }
+
+    /* previous methods */
+    public boolean isTurned() {
+        return this.turned;
+    }
+}
+```
+
+Now back to our `turn` method, instead of turning for every 0 we find let's first check if the zero isn't already turned, that way we won't turn one single block more than one time. Also, we set the `turned` variable to be true whenever we turn a block.
+
+```java
+public void turn() {
+    if(this.bomb) {
+        setImage(bombImage);
+        game.showText("Game over!", Minesweeper.WIDTH/2, 2);
+        Greenfoot.stop();
+    }
+    else {
+        //Display number
+        String n = String.valueOf(this.number);
+        Color bg = new Color(0, 0, 0, 0); //transparent
+        GreenfootImage numberImg = new GreenfootImage(n, game.CELLSIZE, Color.BLACK, bg);
+        setImage(numberImg);
+
+        this.turned = true;
+
+        if(this.number == 0){
+            //turn adjacent blocks
+            List<Block> neighbours = getNeighbours(1, true, Block.class);
+            for(Block b : neighbours) {
+                if(!b.isTurned()) {
+                    b.turn();
+                }
+            }
+        }
+    }
+}
+```
+
+One single click can open a whole bunch of blocks now:
+
+![Minesweeper Part4 Image1](https://github.com/iptp/minesweeper/blob/Part4/images/minesweeper-part4-img1.png)
+
+<h2 align="center">Part 5 - Checking the victory</h2>
+
+The [Part 5](https://github.com/iptp/minesweeper/tree/Part5) code has an implementation from the code until now.
