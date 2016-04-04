@@ -184,7 +184,7 @@ public void act() {
 }
 ```
 
-Notice how the `sortBombs` method has 2 int parameters, i and j. This is needed in case our algorithm sort a bomb position where the user has clicked in the the first play.
+Notice how the `sortBombs` method has 2 int parameters, i and j. This is needed in case our algorithm put a bomb in the position where the user has clicked in the first play.
 
 For sorting the bombs, at first we have 2 vectors with integers:
 
@@ -196,7 +196,7 @@ v2|-|-|-|-|-|-|-|-|-|
 ---|---|---|---|---|---|---|---|---|---
 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 
-Then we will scramble them by looping through each one and randomly changing their positions, ending up with the following e.g.:
+Then we will scramble them by looping through each one and randomly swapping their positions, ending up with the following e.g.:
 
 v1|-|-|-|-|-|-|-|-|-|
 ---|---|---|---|---|---|---|---|---|---
@@ -272,3 +272,175 @@ Implement the `checkAndRemoveBomb` method in the `Minesweeper` class to check we
 At that point we can't see any change when we click on a block inside the game, but we can use the `printField` method that's in the `Minesweeper` class to print our field into the console and test wether the bombs are being sorted correctly.
 
 ![Minesweeper Part 3 Image 1](https://github.com/iptp/minesweeper/blob/Part3/images/minesweeper-part3-image1.jpg)
+
+<h2 align="center">Part 3 - Updating numbers and turning the blocks</h2>
+
+The [Part 3](https://github.com/iptp/minesweeper/tree/Part3) code has an implementation from the exercise above.
+
+In this part we are going to update the numbers in each block of the field to display the number of bombs around it when clicked. This is the part where the recursion enters in our game since whenever we click in a block that has no bombs around it (number 0), we need to keep opening the adjacent blocks until we find a block that has bombs around it (number different than 0). At first, let's update the numbers.
+
+##### Updating each block number
+
+As with sorting the bombs, we can use the world class to update the numbers since it's piece of code that's only going to be executed one time. Inside the `act` method from the Block class, we can add the `game.updateNumbers` method:
+
+```java
+public void act() {
+    if(Greenfoot.mouseClicked(this)) {
+        int mouse = Greenfoot.getMouseInfo().getButton();
+        // 1 is left button
+        if(mouse == 1) {
+            if(game.isFirstPlay()) {
+                game.sortBombs(i, j);
+                game.updateNumbers();
+                game.endFirstPlay();
+            } else {
+                //to do...
+            }
+        }
+    }
+}
+```
+
+Inside the `Minesweeper` class, we can loop through the field looking for bombs and updating it's adjacent numbers. In order to do that, we will need to use the `getNeighbours` method present in the `Actor` class, however, this method has protected access in the Actor class. This means that only Actors and it's children classes can use the method. To start developing the logic, let's create loop through the field in the `updateNumbers` method in the `Minesweeper` class.
+
+```java
+public void updateNumbers() {
+    for(int i = 0; i < fieldSize; i++) {
+        for(int j = 0; j < fieldSize; j++) {
+            if(field[i][j].isBomb()) {
+                field[i][j].increaseAdjacentNumbers();
+            }
+        }
+    }
+}
+```
+
+Whenever the `field[i][j]` is a bomb, we will have to call the `increaseAdjacentNumbers` method to increase it's neighbours numbers.
+
+##### Exercise 4
+Inside the `Block` class, implement the `increaseAdjacentNumbers` method. Use the `getNeighbours` method to get a `List` of all it's neighbours and increase each one's number by 1. Also note that since the `number` variable is private in the block we need to create another method for incrementing the number. We can name it `increaseNumber`.
+
+[Click to see a possible solution](https://gist.github.com/tibuurcio/03f94e600969546ff770#Exercise-4)
+
+As we can see from the `getNeighbours` documentation:
+
+```java
+List<A> getNeighbours(int, boolean, Class<A>)
+```
+
+The first parameter is the distance in cells we want to consider as neighbours, the second is if we want to consider diagonal neighbours and the third one is the class type we are looking for.
+
+You can use the `Minesweeper` class `printField` method again for testing the game.
+
+```java
+public void updateNumbers() {
+    /* previous code */
+    printField();
+}
+```
+
+##### Turning the block
+
+In this part we will need to turn the block after the user has clicked on it and reacting accordingly. To start, we need to turn the block wether it's the first play or not, therefore, let's create the `turn` method in the `act` of the `Block` class.
+
+```java
+public void act() {
+    if(Greenfoot.mouseClicked(this)) {
+        int mouse = Greenfoot.getMouseInfo().getButton();
+        // 1 is left button
+        if(mouse == 1) {
+            if(game.isFirstPlay()) {
+                game.sortBombs(i, j);
+                game.updateNumbers();
+                game.endFirstPlay();
+            }
+            turn();
+        }
+    }
+}
+```
+
+In the `turn` method, the first thing we need to verify is if the block is a bomb. If it is, the user has lost the game. We can then change the image of the Block to be a bomb, display a message of game over and stop the game. Here is the implementation:
+
+```java
+public void turn() {
+    if(this.bomb) {
+        setImage(bombImage);
+        game.showText("Perdeu", Minesweeper.WIDTH/2, 2);
+        Greenfoot.stop();
+    }
+    else {
+        //to do...
+    }
+}
+```
+
+If the block is not a bomb we need to display the number of bombs around it (using the `number variable`). However, if the number is 0, we need to keep turning the surrounding blocks until we find numbers different from 0. To start, let's structure things as following:
+
+```java
+public void turn() {
+    if(this.bomb) {
+        setImage(bombImage);
+        game.showText("Perdeu", Minesweeper.WIDTH/2, 2);
+        Greenfoot.stop();
+    }
+    else if(this.number == 0){
+        //Open adjacent blocks
+    }
+    else {
+        //Change image to match the number variable
+    }
+}
+```
+
+As for changing the image of the block, we can use the following `GreenfootImage` constructor:
+
+```java
+GreenfootImage(java.lang.String string, int size, java.awt.Color foreground, java.awt.Color background)
+```
+
+We will then use the `number` as the string, the `CELLSIZE` as the size, black color for the foreground and a transparent color for the background.
+
+```java
+public void turn() {
+    if(this.bomb) {
+        setImage(bombImage);
+        game.showText("Perdeu", Minesweeper.WIDTH/2, 2);
+        Greenfoot.stop();
+    }
+    else if(this.number == 0){
+        //Open adjacent blocks
+    }
+    else {
+        String n = String.valueOf(this.number);
+        Color bg = new Color(0, 0, 0, 0); //transparent
+        GreenfootImage numberImg = new GreenfootImage(n, game.CELLSIZE, Color.BLACK, bg);
+        setImage(numberImg);
+    }
+}
+```
+
+Testing our game we can finally see some change in the field. However, whenever we click in a 0 nothing will happen. Let's change that.
+
+Every time we click in a block that has the `number` 0 in it, we need to keep opening it's adjacent blocks. We already know how to get a `List` of adjacent blocks. Now, for each adjacent block we get from the one the user has clicked we need to call the `turn` method again. The turn method can be called a **recursive method** as it calls the same method from inside itself. The following code is meant to show the desired idea, but we will get an error if we try to test it.
+
+```java
+public void turn() {
+    if(this.bomb) {
+        /* code */
+    }
+    else if(this.number == 0){
+        List<Block> neighbours = getNeighbours(1, true, Block.class);
+        for(Block b : neighbours) {
+            b.turn();
+        }
+    }
+    else {
+        /* code */
+    }
+}
+```
+
+Our code is now entering an infinite loop. To get a sense of what happens when we execute this code, see the following gif:
+
+![Minesweeper Loop Gif](https://github.com/iptp/minesweeper/blob/Part4/images/loop.gif)
