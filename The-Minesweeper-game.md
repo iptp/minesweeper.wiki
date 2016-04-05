@@ -2,7 +2,7 @@
 
 > Estimated time to be completed: x hours
 
-From [Wikipedia](https://en.wikipedia.org/wiki/Minesweeper_(video_game)), Minesweeper is a single-player puzzle video game. The objective of the game is to clear a rectangular board containing hidden "mines" without detonating any of them, with help from clues about the number of neighboring mines in each field. The game originates from the 1960s.
+From [Wikipedia](https://en.wikipedia.org/wiki/Minesweeper_(video_game)), Minesweeper is a single-player puzzle video game. The objective of the game is to clear a rectangular board containing hidden "mines" without detonating any of them, with help from clues about the number of neighboring mines in each field.
 
 In this project we will learn about recursion while developing a minesweeper game. The game will be developed in five parts and those parts are available as *branchs* in this github repository for you to download.
 
@@ -44,13 +44,7 @@ public class Minesweeper extends World {
         }
     }
 
-    public int getFieldSize() {
-        return fieldSize;
-    }
-
-    public boolean isFirstPlay() {
-        return firstPlay;
-    }
+    /* Get and Set methods */
 }
 ```
 
@@ -86,21 +80,7 @@ public class Block extends Actor
         this.game = (Minesweeper) game;
     }
 
-    public void setAsBomb() {
-        this.bomb = true;
-    }
-
-    public void removeBomb() {
-        this.bomb = false;
-    }
-
-    public boolean isBomb() {
-        return this.bomb;
-    }
-
-    public void setBombImage() {
-        setImage(bombImage);
-    }
+    /* Get and Set methods */
 }
 ```
 
