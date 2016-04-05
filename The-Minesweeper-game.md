@@ -4,9 +4,9 @@
 
 From [Wikipedia](https://en.wikipedia.org/wiki/Minesweeper_(video_game)), Minesweeper is a single-player puzzle video game. The objective of the game is to clear a rectangular board containing hidden "mines" without detonating any of them, with help from clues about the number of neighboring mines in each field.
 
-In this project we will learn about recursion while developing a minesweeper game. The game will be developed in five parts and those parts are available as *branchs* in this github repository for you to download.
+In this project we will learn about recursion while developing a minesweeper game using the [Greenfoot Environment](http://www.greenfoot.org/overview). The game will be developed in five parts and those parts are available as *branchs* in this github repository for you to download.
 
-Also, this project assumes you know the basics around the Greenfoot software. If you don't, please check the previous lessons [here](https://github.com/iptp/greenfoot).
+Also, this project assumes you know the basics around the Greenfoot software. If you don't, please check the ~~previous lessons [here](https://github.com/iptp/greenfoot)~~.
 
 
 <h2 align="center">Part 1 - Exploring the world</h2>
