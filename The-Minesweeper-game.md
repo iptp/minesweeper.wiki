@@ -563,4 +563,6 @@ In the [master](https://github.com/iptp/minesweeper/tree/Part5) branch you can f
 
 <h2 align="center">Epilogue</h2>
 
-By know you should have a glimpse on how recursion works. To see a more robust version of the game make sure to check the extra branch. The code there gives the user the option to click with the right button of the mouse and put a question marker `?` in the field in order to state that there might be a bomb in the block, as well as some other small additions.
+By know you should have a glimpse on how recursion works. To see a more robust version of the game make sure to check the [extra](https://github.com/iptp/minesweeper/tree/extra) branch. The code there gives the user the option to click with the right button of the mouse and put a question marker `?` in the field in order to state that there might be a bomb in the block, as well as some other small additions.
+
+See also the [main](https://github.com/iptp/greenfoot) page for another projects.
