@@ -102,13 +102,13 @@ Since the world is already made for us, it's time to start thinking about the ne
 4. Loop while hasn't won game
     * Check the click from the user
     * If it's the first play
-        1. Sort the bombs
+        1. Set the bombs in the field
         2. Update the numbers
     * If is a bomb, lost the game.
-    * If not a bomb, turn the block to display the number.
+    * If not a bomb, flip the block to display the number.
     * Check if the user has won the game.
 
-As you can see above, one of the rules in the minesweeper game is that the user can never click on a bomb in the first play. Therefore, the bombs and the numbers in each cell can only be sorted and updated after the user has done the first play. This part will stay for Part 2 of our project.
+As you can see above, one of the rules in the minesweeper game is that the user can never click on a bomb in the first play. Therefore, the bombs and the numbers in each cell can only be set and updated after the user has done the first play. This part will stay for Part 2 of our project.
 
 Let's know focus on preparing the loop and checking if the user is clicking in any of the blocks.
 
@@ -118,11 +118,11 @@ Try to add code in the `act` method in the Block class that checks for the user'
 [Click to see a possible solution](https://gist.github.com/tibuurcio/03f94e600969546ff770#Exercise-1)
 
 
-<h2 align="center">Part 2 - Sorting the bombs</h2>
+<h2 align="center">Part 2 - Setting the bombs</h2>
 
 The [Part 2](https://github.com/iptp/minesweeper/tree/Part2) code has an implementation from the exercise above.
 
-In this part we are going to handle the user click to see if is the first play and sort the bombs in the field.
+In this part we are going to handle the user click to see if is the first play and set the bombs in the field.
 
 To start, we don't need the code to show the position i,j from the block, so we can start by leaving our act method from the Block class as following:
 
@@ -143,7 +143,7 @@ If we check the `Minesweeper` class we can see there's a `isFirstPlay` method th
 
 [Click to see a possible solution](https://gist.github.com/tibuurcio/03f94e600969546ff770#Exercise-2)
 
-After knowing it's the first play the user does, we need to sort the bombs into the field. There are a few ways of sorting positions for a matrix, the way we are going to do is using two int vectors to represent the positions i and j inside the field.
+After knowing it's the first play the user does, we need to set the bombs into the field. There are a few ways of setting positions for a matrix, the way we are going to do is using two int vectors to represent the positions i and j inside the field.
 
 In order to let our code organized we should create separated methods for each task, and since it's a task that will only be executed once we can use the  `Minesweeper` class to do it by using the `game` variable.
 
@@ -154,7 +154,7 @@ public void act() {
         // 1 is left button
         if(mouse == 1) {
             if(game.isFirstPlay()) {
-                game.sortBombs(i, j);
+                game.setBombs(i, j);
                 game.endFirstPlay();
             } else {
                 //to do...
@@ -164,9 +164,9 @@ public void act() {
 }
 ```
 
-Notice how the `sortBombs` method has 2 int parameters, i and j. This is needed in case our algorithm put a bomb in the position where the user has clicked in the first play.
+Notice how the `setBombs` method has 2 int parameters, i and j. This is needed in case our algorithm put a bomb in the position where the user has clicked in the first play.
 
-For sorting the bombs, at first we have 2 vectors with integers:
+For setting the bombs, at first we have 2 vectors with integers:
 
 v1|-|-|-|-|-|-|-|-|-|
 ---|---|---|---|---|---|---|---|---|---
@@ -204,7 +204,7 @@ After that we use each position of v1 as rows and each position of v2 as columns
  The following method can be used in the `Minesweeper` class:
 
 ```java
-public void sortBombs(int i, int j) {
+public void setBombs(int i, int j) {
     //create and fill the 2 vectors
     int v1[] = new int[bombs];
     int v2[] = new int[bombs];
@@ -235,10 +235,10 @@ public void sortBombs(int i, int j) {
 }
 ```
 
- The last thing we need to do is check wether the position that the player has clicked for his first play has been sorted by our algorithm to be a bomb, and remove it in that case by using the methods available in the Block class. That's where we use the `i and j` variables passed to the method. Since we our method is pretty big already, let's do another method for it.
+ The last thing we need to do is check wether the position that the player has clicked for his first play has been set by our algorithm to be a bomb, and remove it in that case by using the methods available in the Block class. That's where we use the `i and j` variables passed to the method. Since we our method is pretty big already, let's do another method for it.
 
 ```java
-public void sortBombs(int i, int j) {
+public void setBombs(int i, int j) {
     /* previous code */
     checkAndRemoveBomb(i, j);
 }
@@ -249,7 +249,7 @@ Implement the `checkAndRemoveBomb` method in the `Minesweeper` class to check we
 
 [Click to see a possible solution](https://gist.github.com/tibuurcio/03f94e600969546ff770#Exercise-3)
 
-At that point we can't see any change when we click on a block inside the game, but we can use the `printField` method that's in the `Minesweeper` class to print our field into the console and test wether the bombs are being sorted correctly.
+At that point we can't see any change when we click on a block inside the game, but we can use the `printField` method that's in the `Minesweeper` class to print our field into the console and test wether the bombs are being set correctly.
 
 ![Minesweeper Part 3 Image 1](https://github.com/iptp/minesweeper/blob/Part3/images/minesweeper-part3-image1.jpg)
 
@@ -259,7 +259,7 @@ The [Part 3](https://github.com/iptp/minesweeper/tree/Part3) code has an impleme
 
 In this part we are going to update the numbers in each block of the field to display the number of bombs around it when clicked.
 
-As with sorting the bombs, we can use the world class to update the numbers since it's piece of code that's only going to be executed one time. Inside the `act` method from the Block class, we can add the `game.updateNumbers` method:
+As with setting the bombs, we can use the world class to update the numbers since it's piece of code that's only going to be executed one time. Inside the `act` method from the Block class, we can add the `game.updateNumbers` method:
 
 ```java
 public void act() {
@@ -268,7 +268,7 @@ public void act() {
         // 1 is left button
         if(mouse == 1) {
             if(game.isFirstPlay()) {
-                game.sortBombs(i, j);
+                game.setBombs(i, j);
                 game.updateNumbers();
                 game.endFirstPlay();
             } else {
@@ -317,13 +317,13 @@ public void updateNumbers() {
 }
 ```
 
-<h2 align="center">Part 4 - Turning the blocks</h2>
+<h2 align="center">Part 4 - Fliping the blocks</h2>
 
 The [Part 4](https://github.com/iptp/minesweeper/tree/Part4) code has an implementation from the exercise above.
 
-In this part we will turn the block after the user has clicked on it and react accordingly. This is the part where the recursion enters in our game since whenever we click in a block that has no bombs around (number 0), we need to keep opening the adjacent blocks until we find a block that has bombs around (number different than 0).
+In this part we will flip the block after the user has clicked on it and react accordingly. This is the part where the recursion enters in our game since whenever we click in a block that has no bombs around (number 0), we need to keep opening the adjacent blocks until we find a block that has bombs around (number different than 0).
 
-At first, let's update the numbers. To start, we need to turn the block wether it's the first play or not, therefore, let's create the `turn` method in the `act` of the `Block` class.
+At first, let's update the numbers. To start, we need to flip the block wether it's the first play or not, therefore, let's create the `flip` method in the `act` of the `Block` class.
 
 ```java
 public void act() {
@@ -332,20 +332,20 @@ public void act() {
         // 1 is left button
         if(mouse == 1) {
             if(game.isFirstPlay()) {
-                game.sortBombs(i, j);
+                game.setBombs(i, j);
                 game.updateNumbers();
                 game.endFirstPlay();
             }
-            turn();
+            flip();
         }
     }
 }
 ```
 
-In the `turn` method, the first thing we need to verify is if the block is a bomb. If it is, the user has lost the game. We can then change the image of the Block to be a bomb, display a message of game over and stop the game. Here is the implementation:
+In the `flip` method, the first thing we need to verify is if the block is a bomb. If it is, the user has lost the game. We can then change the image of the Block to be a bomb, display a message of game over and stop the game. Here is the implementation:
 
 ```java
-public void turn() {
+public void flip() {
     if(this.bomb) {
         setImage(bombImage);
         game.showText("Game over!", Minesweeper.WIDTH/2, 2);
@@ -357,10 +357,10 @@ public void turn() {
 }
 ```
 
-If the block is not a bomb we need to display the number of bombs around it (using the `number variable`). However, if the number is 0, we need to keep turning the surrounding blocks until we find numbers different from 0. Since we can have two different scenarios let's structure things as following:
+If the block is not a bomb we need to display the number of bombs around it (using the `number variable`). However, if the number is 0, we need to keep flipping the surrounding blocks until we find numbers different from 0. Since we can have two different scenarios let's structure things as following:
 
 ```java
-public void turn() {
+public void flip() {
     if(this.bomb) {
         setImage(bombImage);
         game.showText("Game over!", Minesweeper.WIDTH/2, 2);
@@ -370,7 +370,7 @@ public void turn() {
         //Display number
 
         if(this.number == 0){
-            //turn adjacent blocks
+            //flip adjacent blocks
         }
     }
 }
@@ -385,7 +385,7 @@ GreenfootImage(java.lang.String string, int size, java.awt.Color foreground, jav
 We will then use the `number` as the string, the `CELLSIZE` as the size, black color for the foreground and a transparent color for the background.
 
 ```java
-public void turn() {
+public void flip() {
     if(this.bomb) {
         setImage(bombImage);
         game.showText("Game over!", Minesweeper.WIDTH/2, 2);
@@ -399,18 +399,18 @@ public void turn() {
         setImage(numberImg);
 
         if(this.number == 0){
-            //turn adjacent blocks
+            //flip adjacent blocks
         }
     }
 }
 ```
 
-Testing our game we can finally see some change in the field. However, the blocks that have a 0 should not only turn themselves but also the ones adjacent to them.
+Testing our game we can finally see some change in the field. However, the blocks that have a 0 should not only flip themselves but also the ones adjacent to them.
 
-We already know how to get a `List` of adjacent blocks. Now we need to call the turn method again for each adjacent block we get from the one the user has clicked. The turn method can be called a **recursive method** as it calls the same method from inside itself. The following code is meant to show the desired idea, but we will get an error if we try to test it.
+We already know how to get a `List` of adjacent blocks. Now we need to call the flip method again for each adjacent block we get from the one the user has clicked. The flip method can be called a **recursive method** as it calls the same method from inside itself. The following code is meant to show the desired idea, but we will get an error if we try to test it.
 
 ```java
-public void turn() {
+public void flip() {
     if(this.bomb) {
         /* code */
     }
@@ -422,10 +422,10 @@ public void turn() {
         setImage(numberImg);
 
         if(this.number == 0){
-            //turn adjacent blocks
+            //flip adjacent blocks
             List<Block> neighbours = getNeighbours(1, true, Block.class);
             for(Block b : neighbours) {
-                b.turn();
+                b.flip();
             }
         }
     }
@@ -436,34 +436,34 @@ Our code is now entering an infinite loop. To get a sense of what happens when w
 
 ![Minesweeper Loop Gif](https://github.com/iptp/minesweeper/blob/Part4/images/loop.gif)
 
-In order to fix our code we need some way to check wether the block that is being analyzed now has already been turned, then we don't need to call the `turn` method again for it. This is called the **base case** and whenever we need recursion we need a base case in order for it to stop, otherwise we will stay in an infinite loop.
+In order to fix our code we need some way to check wether the block that is being analyzed now has already been flipped, then we don't need to call the `flip` method again for it. This is called the **base case** and whenever we need recursion we need a base case in order for it to stop, otherwise we will stay in an infinite loop.
 
 See the [Introduction to recursion page](https://github.com/iptp/minesweeper/wiki/Introduction-to-recursion) for details about recursion.
 
-To achieve such result as stated above we will use a `boolean` variable that will say if the block has already been turned or not. Let's initialize it with false in the constructor and make a get method to get the current state of the variable.
+To achieve such result as stated above we will use a `boolean` variable that will say if the block has already been flipped or not. Let's initialize it with false in the constructor and make a get method to get the current state of the variable.
 
 ```java
 public class Block extends Actor {
 
     /* previous variable declarations */
-    private boolean turned;
+    private boolean flipped;
 
     public Block() {
         /* previous variable initializations */
-        turned = false;
+        flipped = false;
     }
 
     /* previous methods */
-    public boolean isTurned() {
-        return this.turned;
+    public boolean isFlipped() {
+        return this.flipped;
     }
 }
 ```
 
-Now back to our `turn` method, instead of turning for every 0 we find let's first check if the zero isn't already turned, that way we won't turn one single block more than one time. Also, we set the `turned` variable to be true whenever we turn a block.
+Now back to our `flip` method, instead of flipping for every 0 we find let's first check if the zero isn't already flipped, that way we won't flip one single block more than one time. Also, we set the `flipped` variable to be true whenever we call the method.
 
 ```java
-public void turn() {
+public void flip() {
     if(this.bomb) {
         setImage(bombImage);
         game.showText("Game over!", Minesweeper.WIDTH/2, 2);
@@ -476,14 +476,14 @@ public void turn() {
         GreenfootImage numberImg = new GreenfootImage(n, game.CELLSIZE, Color.BLACK, bg);
         setImage(numberImg);
 
-        this.turned = true;
+        this.flipped = true;
 
         if(this.number == 0){
-            //turn adjacent blocks
+            //flip adjacent blocks
             List<Block> neighbours = getNeighbours(1, true, Block.class);
             for(Block b : neighbours) {
-                if(!b.isTurned()) {
-                    b.turn();
+                if(!b.isFlipped()) {
+                    b.flip();
                 }
             }
         }
@@ -508,11 +508,11 @@ public void act() {
         // 1 is left button
         if(mouse == 1) {
             if(game.isFirstPlay()) {
-                game.sortBombs(i, j);
+                game.setBombs(i, j);
                 game.updateNumbers();
                 game.endFirstPlay();
             }
-            turn();
+            flip();
         }
 
         game.checkWin();
@@ -520,14 +520,14 @@ public void act() {
 }
 ```
 
-We have a few ways of checking if the user has won the game. We can, for example, count the number of blocks that hasn't been turned yet, so that if at any time that number matches the number of bombs, we know the player has won.
+We have a few ways of checking if the user has won the game. We can, for example, count the number of blocks that hasn't been flipped yet, so that if at any time that number matches the number of bombs, we know the player has won.
 
 In the `Minesweeper` class, let's implement the `checkWin` method.
 
 ```java
 public void checkWin() {
-    int unturned = countUnturned();
-    if(unturned == bombs) {
+    int unflipped = countUnflipped();
+    if(unflipped == bombs) {
         showText("You won!", WIDTH/2, 2);
         Greenfoot.stop();
     }
@@ -535,7 +535,7 @@ public void checkWin() {
 ```
 
 ##### Exercise 5
-Implement the `countUnturned` method to count the number of blocks in the field that hasn't been turned yet. You can use the `isTurned` method that we implemented in the last step. The `countUnturned` method should return a value of type `int`.
+Implement the `countUnflipped` method to count the number of blocks in the field that hasn't been flipped yet. You can use the `isFlipped` method that we implemented in the last step. The `countUnflipped` method should return a value of type `int`.
 
 [Click to see a possible solution](https://gist.github.com/tibuurcio/03f94e600969546ff770#Exercise-5)
 
